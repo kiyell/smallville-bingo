@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Smallville Bingo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>Smallville Bingo</h1>
+    
+    <div id="bingo-board"></div>
+
+    <div class="controls">
+        <button class="secondary" onclick="showShareQR()">Share QR</button>
+        <button onclick="resetGame()">New Board</button>
+    </div>
+    
+    <div id="share-section">
+        <p><strong>Invite a Friend</strong></p>
+        <img id="qr-code-image" src="" alt="QR Code">
+        <br>
+        <button class="secondary" id="close-share-btn">Close</button>
+    </div>
+
+    <div id="winner-overlay">
+        <h2>BINGO!</h2>
+        <button id="close-winner-btn">Back</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

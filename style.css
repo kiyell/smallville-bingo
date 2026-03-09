@@ -1,0 +1,132 @@
+:root {
+    --primary-blue: #0055a4; 
+    --accent-red: #ee1d23;    
+    --kryptonite: #39ff14;
+    --bg-color: #f0f2f5;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0;
+    padding: 10px;
+    min-height: 100vh;
+}
+
+h1 { 
+    color: var(--primary-blue); 
+    margin: 15px 0; 
+    font-size: 2rem; 
+    text-transform: uppercase; 
+    letter-spacing: 1px;
+    text-align: center;
+}
+
+#bingo-board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    width: 98vw;
+    max-width: 450px;
+    aspect-ratio: 1 / 1;
+    margin-bottom: 20px;
+}
+
+.tile {
+    background: white;
+    border: 3px solid var(--primary-blue);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 4px;
+    font-size: clamp(0.75rem, 4vw, 1.2rem); 
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.1s ease-in-out;
+    user-select: none;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    line-height: 1.1;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    hyphens: auto;
+}
+
+.tile:active { transform: scale(0.92); }
+
+.tile.checked {
+    background-color: var(--accent-red);
+    color: white;
+    border-color: #b31217;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+}
+
+.controls { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; width: 100%; }
+
+button {
+    padding: 15px 25px;
+    background: var(--primary-blue);
+    color: white;
+    border: none;
+    border-radius: 30px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 0px #003d75;
+}
+
+button:active { transform: translateY(2px); box-shadow: 0 2px 0px #003d75; }
+
+button.secondary { 
+    background: #fff; 
+    color: var(--primary-blue); 
+    border: 2px solid var(--primary-blue); 
+    box-shadow: 0 4px 0px var(--primary-blue);
+}
+
+#winner-overlay {
+    display: none; 
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 85, 164, 0.98); 
+    color: white;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    text-align: center;
+}
+
+#winner-overlay h2 {
+    font-size: 4rem;
+    margin: 0;
+    color: var(--kryptonite);
+    text-shadow: 0 0 20px var(--kryptonite);
+}
+
+#share-section {
+    display: none;
+    margin-top: 20px;
+    padding: 15px;
+    background: #fff;
+    border-radius: 10px;
+    border: 3px solid var(--primary-blue);
+    text-align: center;
+    max-width: 300px;
+}
+
+/* Visual feedback when the board is locked after a win */
+#bingo-board.locked .tile {
+    cursor: default;
+    opacity: 0.8;
+}
+
+#bingo-board.locked .tile:active {
+    transform: none; /* Prevents the "pressing" animation */
+}
+
+#qr-code-image { margin: 10px 0; width: 180px; height: 180px; }
